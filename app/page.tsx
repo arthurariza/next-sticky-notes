@@ -1,7 +1,14 @@
+"use client";
+
+import { NotesCanvas } from "@/features/notes/components/NotesCanvas";
+import { useNotes } from "@/features/notes/hooks/useNotes";
+
 export default function Home() {
+  const { notes } = useNotes();
+
   return (
     <>
-      <h1>Sticky Notes</h1>
+      <NotesCanvas notes={notes} />
     </>
   );
 }

@@ -5,7 +5,7 @@ type NotesCanvasProps = {
   notes: Note[];
 };
 
-export function NotesCanvas({ notes }: NotesCanvasProps) {
+export default function NotesCanvas({ notes }: NotesCanvasProps) {
   return (
     <div className="relative w-full h-screen bg-gray-100">
       {notes.map((note) => (

@@ -31,6 +31,35 @@ export default function NoteCard({ note, updateNote }: NoteCardProps) {
     window.addEventListener("pointerup", onPointerUp);
   }
 
+  function handleResizeNote(e: React.PointerEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startWidth = note.width;
+    const startHeight = note.height;
+
+    function onPointerMove(ev: PointerEvent) {
+      const newWidth = Math.max(100, startWidth + (ev.clientX - startX));
+      const newHeight = Math.max(100, startHeight + (ev.clientY - startY));
+
+      updateNote(note.id, {
+        width: newWidth,
+        height: newHeight,
+      });
+    }
+
+    function onPointerUp() {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+    }
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+  }
+
   return (
     <div
       onPointerDown={handleDragNote}
@@ -43,6 +72,10 @@ export default function NoteCard({ note, updateNote }: NoteCardProps) {
       }}
     >
       {note.content}
+      <div
+        onPointerDown={handleResizeNote}
+        className="absolute bottom-0 right-0 w-4 h-4 cursor-nwse-resize bg-yellow-400 hover:bg-yellow-500"
+      />
     </div>
   );
 }

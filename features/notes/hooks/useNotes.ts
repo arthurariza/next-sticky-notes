@@ -3,22 +3,27 @@
 import { useState } from "react";
 import { Note } from "../types";
 
+const defaultWidth = 200;
+const defaultHeight = 200;
+const defaultX = 20;
+const defaultY = 100;
+
 const noteOne: Note = {
   id: "1",
-  x: 250,
-  y: 100,
-  width: 200,
-  height: 200,
-  content: "First Note",
+  x: defaultX + 230,
+  y: defaultY,
+  width: defaultWidth,
+  height: defaultHeight,
+  content: "I'm a Note, try to drag me around!",
 };
 
 const noteTwo: Note = {
   id: "2",
-  x: 500,
-  y: 100,
-  width: 200,
-  height: 200,
-  content: "Second Note",
+  x: defaultX + 480,
+  y: defaultY,
+  width: defaultWidth,
+  height: defaultHeight,
+  content: "I'm a Note, try to resize me by dragging my bottom-right corner!",
 };
 
 export function useNotes() {
@@ -27,10 +32,10 @@ export function useNotes() {
   function createNote(content: string) {
     const note: Note = {
       id: Date.now().toString(),
-      x: 20,
-      y: 100,
-      width: 200,
-      height: 200,
+      x: defaultX,
+      y: defaultY,
+      width: defaultWidth,
+      height: defaultHeight,
       content,
     };
 

@@ -5,6 +5,9 @@ type NoteCardProps = {
   updateNote: (id: string, updatedFields: Partial<Note>) => void;
 };
 
+const minWidth = 100;
+const minHeight = 100;
+
 export default function NoteCard({ note, updateNote }: NoteCardProps) {
   function handleDragNote(e: React.PointerEvent) {
     e.preventDefault();
@@ -42,8 +45,11 @@ export default function NoteCard({ note, updateNote }: NoteCardProps) {
     const startHeight = note.height;
 
     function onPointerMove(ev: PointerEvent) {
-      const newWidth = Math.max(100, startWidth + (ev.clientX - startX));
-      const newHeight = Math.max(100, startHeight + (ev.clientY - startY));
+      const newWidth = Math.max(minWidth, startWidth + (ev.clientX - startX));
+      const newHeight = Math.max(
+        minHeight,
+        startHeight + (ev.clientY - startY)
+      );
 
       updateNote(note.id, {
         width: newWidth,

@@ -5,12 +5,12 @@ import AddNoteForm from "@/features/notes/components/AddNoteForm";
 import { useNotes } from "@/features/notes/hooks/useNotes";
 
 export default function Home() {
-  const { notes, createNote } = useNotes();
+  const { notes, createNote, updateNote } = useNotes();
 
   return (
     <>
       <AddNoteForm createNote={createNote} />
-      <NotesCanvas notes={notes} />
+      <NotesCanvas notes={notes} updateNote={updateNote} />
     </>
   );
 }

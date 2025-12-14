@@ -37,5 +37,11 @@ export function useNotes() {
     setNotes((n) => [...n, note]);
   }
 
-  return { notes, createNote };
+  function updateNote(id: string, updatedFields: Partial<Note>) {
+    setNotes((n) =>
+      n.map((note) => (note.id === id ? { ...note, ...updatedFields } : note))
+    );
+  }
+
+  return { notes, createNote, updateNote };
 }
